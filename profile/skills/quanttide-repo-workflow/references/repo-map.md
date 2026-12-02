@@ -52,7 +52,7 @@ categories/quanttide-journal/              # 日志聚合
   - **人物档可含学术履历**（2026-08-29 先例 <person-slug>）：某高校副教授，研究领域与项目、代表论文如实落档——档案结构 = 学术背景（职位+领域）/ 学术成果（条目式）两节；其他人物有可公开履历时按此模板补
   - 配套文档同轮完成：README.md（两组结构说明+组织名单+约定）、AGENTS.md（重写为两组规范：目录结构/人物一等实体约定/信息披露规则保留）、CHANGELOG.md（补齐全部历史，原只有 init 一行）、根 index.md 档案节改双指针（orgs/+people/）
   - **职务单一事实源仍在各组织 title.md**（people/index.md 明示"引用不复制，职务变动两处同步"）——与 title.md 吸收说法不一致，以此为准
-  - **与站点解耦**：profile 重构与 qtorg site 无关（用户"暂时不动网站"），站点 people.ts 自主维护
+  - **与站点关系**：qtorg 站点已退役（2026-12 整体迁入 qtcloud-org 的 lite）；lite 的 `src/data/people.ts` 与各组织 title.md 同步（档案改职务时同步 people.ts）
 - `data/journal`：quanttide-journal-of-organization-management
 - 定位 = "谁有权、怎么管"；delib = "议题怎么走流程"
 

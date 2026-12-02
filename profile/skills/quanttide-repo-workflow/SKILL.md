@@ -102,8 +102,8 @@ site/studio → 只认 qtcrowd-provider（纯客户端）
 
 `domains/quanttide-org/apps/qtorg` 是只含 `src/site` 的组织中心公开展示站（React + Vite SPA，`site/*` tag → OSS `qtorg-site` → CDN `org.quanttide.com`）。2026-12 整体改组：
 
-- **承接方**：`domains/quanttide-org/apps/qtcloud-org/src/lite`——页面/组件/数据全量迁入（首页、组织列表、各组织页、人物总览与详情），发布 `lite/*` tag → `deploy-lite.yml` → OSS `qtcloud-org-lite` → CDN `lite.org.cloud.quanttide.com`
-- **下线**：`org.quanttide.com` 的桶/CDN/DNS 已 destroy，qtorg 仓归档，`apps/qtorg` 子模块从领域仓卸载
+- **承接方**：`domains/quanttide-org/apps/qtcloud-org/src/lite`（站名「量潮组织云 Lite」，2026-12 起含手机端适配）——页面/组件/数据全量迁入（首页、组织列表、各组织页、人物总览与详情），发布 `lite/*` tag → `deploy-lite.yml` → OSS `qtcloud-org-lite` → CDN `lite.org.cloud.quanttide.com`
+- **下线**：`org.quanttide.com` 的桶/CDN/DNS 已 destroy；qtorg 仓迁至 `quanttide-archive/qtorg` 并归档，`apps/qtorg` 子模块从领域仓卸载
 - **数据面**：`src/data/people.ts` 是页面唯一数据源（人物一等实体：主身份/职务/学术履历/排序）；职务事实源在组织档案 `data/profile` 各组织 title.md，档案改职务时同步 `people.ts`
 - **发布纪律（沿用）**：已部署 tag 绝不删重打，上线后追加新版本号；发布后配套 = CHANGELOG 归版 + `gh release create lite/vX.Y.Z`
 - 旧站架构、易错点与发布流程的历史参考：`references/qtorg-site.md`（已改为退役存根）

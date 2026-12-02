@@ -1,8 +1,8 @@
 # qtorg 站点参考（已退役，2026-12）
 
-`domains/quanttide-org/apps/qtorg/src/site` 已退役：站点页面、组件与数据整体迁入 `domains/quanttide-org/apps/qtcloud-org/src/lite`，`org.quanttide.com`（OSS `qtorg-site` + CDN + DNS）已下线，qtorg 仓归档。
+`domains/quanttide-org/apps/qtorg/src/site` 已退役：站点页面、组件与数据整体迁入 `domains/quanttide-org/apps/qtcloud-org/src/lite`，`org.quanttide.com`（OSS `qtorg-site` + CDN + DNS）已下线，qtorg 仓归档（`quanttide-archive/qtorg`）。
 
-**现在的组织中心公开展示端**：`qtcloud-org/src/lite`
+**现在的组织中心公开展示端**：`qtcloud-org/src/lite`——站名「量潮组织云 Lite」，含手机端适配（≤ 640px 断点）
 
 - 形态：React + Vite + TypeScript + react-router-dom，`src/lite` 内自足；`npm run build`（tsc -b && vite build）、`npm run lint`、`npm test`（vitest + Testing Library）
 - 路由：`/`（首页）、`/orgs`（组织列表）、`/orgs/{qtalliance,qttech,qtacademy,qtinstitute}`（组织页）、`/people`、`/people/:personId`（人物详情）；旧路由 `/qttech` 等 `<Navigate>` 到 `/orgs/...`

@@ -63,7 +63,7 @@ qtcloud-econ（GitHub 单仓库）
 
 **界面数据（seed JSON）由模拟数据换成真实案例**（用户「使用这个最新案例替换 qtdata 当前的模拟数据」）见 `references/studio-seed-data-swap.md`：先枚举测试的内容耦合点（`grep -rn "seed" lib test` + grep 旧案例字面量，顺带确认 **lib 里无硬编码案例内容**）；**让交付物数／阶段数／项数这类结构数值保持不变**，把改动压到文案层（断言条数不变 = 行为没被削弱的可比信号）；未知商务数字填示例值并在 `pricingNote`／`_comment` 两处注明非实际报价 + 落一条带可跑判据的 TODO；**分支推送只跑门禁，线上要发 `studio/*` tag 才更新**（报告里必须点明，否则用户以为推完就换了）。
 
-CI/IaC 部署完整模式（四端验证、terraform -input=false/-target 绕过共享资源、ossutil v3、acme.sh 单域名证书、CDN 源站一致性）见 `references/ci-iac-deployment.md`。
+CI/IaC 部署完整模式（四端验证、terraform -input=false/-target 绕过共享资源、ossutil v3、acme.sh 单域名证书、CDN 源站一致性）的排障链与命令备忘已归基础设施档案，本仓不再存副本。
 
 ## qtcloud 应用双端结构（src/studio Flutter + src/cli Rust CLI）
 

@@ -205,9 +205,3 @@ FC 上 provider 的数据持久化选 OSS 时（替代 NAS/本地 DB），可复
 ```
 子模块 commit+push → 领域父仓库更新指针 → 根仓库更新指针
 ```
-
-## 参考
-
-- `references/qthealth-deploy-2026-08.md` — qthealth 双站上线完整排障记录（6 轮 CI 修复）
-- `references/qtcloud-agent-deploy-2026-08.md` — qtcloud-agent 双站（模板复制适配）4 轮排障：undeclared resource / NoSuchBucket / DNS NXDOMAIN
-- `references/qtfiction-deploy-2026-08.md` — qtfiction（仓库根 Vite）部署 4 轮排障：favicon / 阻止公共访问→私有回源 / 证书 InvalidSSLPub 两变体 / SPA 章节级深链 key

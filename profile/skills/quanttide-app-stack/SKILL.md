@@ -448,8 +448,7 @@ qtcloud-* 应用工程化闭环 = CI（.github/workflows）+ IaC（manifests/ter
 - **site 桶资源缺失坑**（同上）：模板只有 studio 桶——site 的 `-target` 不含桶 → 上传 NoSuchBucket；补 `site-bucket.tf` + deploy-site target 加 `alicloud_oss_bucket.site`
 - **CDN 源站桶名必须与上传目标一致**（模板复制易错：源站 `<app>-studio` vs 上传 `<app>-site` → 404）
 - 证书：acme.sh 泛域名证书 `*.example.com` 匹配**单层**子域；`aliyun cdn SetCdnDomainSSLCertificate` 绑定（PEM 路径含字面星号需引号保护）
-- 完整排障链（4 轮 CI 实录：setup-ossutil 版本 / terraform 缺失 / apply 交互卡死 / RAM 冲突 / 404 源站错桶）：`references/ci-iac-deploy.md`
-- **门禁进 CI：一个文件两个作业，且必须读 CI 真跑结果**（2026-09-24 qtdata 落地）——`quality-gates` 在分支/PR 上跑 `dart format --set-exit-if-changed` + `flutter analyze` + `flutter test`，`build-and-deploy` 用 `needs` 串它、再用 `if: startsWith(github.ref, 'refs/tags/studio/')` 只在 tag 上部署（先例 qtcloud-work 的 `release-studio.yml`；qtdata 沿用 `deploy-studio.yml` 这个名字，**别改名**）。三条本地绿**不算完**：去 GitHub 读真跑结果——公开仓的 Actions 走未认证 API 就读得到，逐作业逐步骤看到门禁全 success、部署作业 `skipped` 才算过（`gh` token 过期不影响这条）。workflow 骨架、`paths` 过滤对 tag 同样生效的坑、轮询与判读脚本、以及「先例缺 `dart format` 半条门禁」这类跨仓不一致（要问用户别自行动手）：`references/ci-iac-deploy.md` 的「门禁进 CI」「验证 CI 真跑了」两节
+- **门禁进 CI：一个文件两个作业，且必须读 CI 真跑结果**（2026-09-24 qtdata 落地）——`quality-gates` 在分支/PR 上跑 `dart format --set-exit-if-changed` + `flutter analyze` + `flutter test`，`build-and-deploy` 用 `needs` 串它、再用 `if: startsWith(github.ref, 'refs/tags/studio/')` 只在 tag 上部署（先例 qtcloud-work 的 `release-studio.yml`；qtdata 沿用 `deploy-studio.yml` 这个名字，**别改名**）。三条本地绿**不算完**：去 GitHub 读真跑结果——公开仓的 Actions 走未认证 API 就读得到，逐作业逐步骤看到门禁全 success、部署作业 `skipped` 才算过（`gh` token 过期不影响这条）。`paths` 过滤对 tag 推送同样生效，发布提交必须落在 `src/studio/**`；「先例缺 `dart format` 半条门禁」属跨仓不一致，**问用户别自行动手**
 
 ## 应用仓库文档体系（qtfounder 模式，2026-08-15）
 

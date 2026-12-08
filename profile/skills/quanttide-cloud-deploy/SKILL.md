@@ -122,7 +122,7 @@ OSS 静态托管深链默认 404（error_document 只回 404.html 状态码不�
 
 ### 16. API 网关配置（OpenAPI 签名调用，2026-08 qtcloud-crowd 实证）
 
-FC 函数接入系统级 API 网关（`api.example.com/<product>/...`）时：**aliyun CLI 没有传统 API 网关（apigateway）产品命令**（只有云原生 apig——网关是传统 alicloudapi.com 子域时不可用），且 PyPI 无 apigateway 产品 SDK（alibabacloud_tea_openapi 有 py3.12 兼容 bug）。可靠路径：**Python 手写 RPC 签名**（hmac-sha1 + 参数排序，见 `references/api-gateway-config.md` 的脚本模式）。
+FC 函数接入系统级 API 网关（`api.example.com/<product>/...`）时：**aliyun CLI 没有传统 API 网关（apigateway）产品命令**（只有云原生 apig——网关是传统 alicloudapi.com 子域时不可用），且 PyPI 无 apigateway 产品 SDK（alibabacloud_tea_openapi 有 py3.12 兼容 bug）。可靠路径：**Python 手写 RPC 签名**（hmac-sha1 + 参数排序，零依赖标准库）。
 
 流程：`DescribeApiGroups` 找组（qtcloud 组 `34c138c4bec1405d942a57d9bb5ede37`）→ `DescribeApis` 列 API → `DescribeApi` 拿现成 API 作模板（ServiceConfig/RequestConfig）→ `CreateApi`（改 ApiName/RequestPath/ServicePath/ServiceAddress=新 FC URL）→ `DeployApi`（StageName=RELEASE）→ `curl https://api.example.com/<product>/api/tasks` 验证。惯例：terraform `outputs.tf` 记录 apigateway_domain + apigateway_apis 清单（网关本身手动配，IaC 只记录）。路径参数 API（`{id}`）需带 RequestParameters/ServiceParameters（从带参模板复制）。
 
@@ -208,7 +208,6 @@ FC 上 provider 的数据持久化选 OSS 时（替代 NAS/本地 DB），可复
 
 ## 参考
 
-- `references/api-gateway-config.md` — API 网关配置：RPC 签名脚本模式 + DescribeApi 模板改造 CreateApi 流程（5 步）
 - `references/qthealth-deploy-2026-08.md` — qthealth 双站上线完整排障记录（6 轮 CI 修复）
 - `references/qtcloud-agent-deploy-2026-08.md` — qtcloud-agent 双站（模板复制适配）4 轮排障：undeclared resource / NoSuchBucket / DNS NXDOMAIN
 - `references/qtfiction-deploy-2026-08.md` — qtfiction（仓库根 Vite）部署 4 轮排障：favicon / 阻止公共访问→私有回源 / 证书 InvalidSSLPub 两变体 / SPA 章节级深链 key
